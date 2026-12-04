@@ -13,6 +13,7 @@ async function main() {
   const mys = []
   mys.push(await doMYSSign('Genshin'))
   mys.push(await doMYSSign('StarRail'))
+  mys.push(await doMYSSign('ZZZ'))
   mys.forEach(merge)
 
   const cloud = []

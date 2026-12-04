@@ -35,6 +35,16 @@ const GAMES = {
     fallback_region: 'prod_gf_cn',
     // 星铁签到时不需要 x-rpc-signgame，活动 ID 已经能区分游戏。
     signgame: undefined
+  },
+  ZZZ: {
+    game_biz: 'nap_cn',
+    act_id: 'e202406242138391',
+    fallback_region: 'prod_gf_cn',
+    signgame: 'zzz',
+    // 绝区零的签到活动在独立域名，路径带 /zzz 前缀。
+    activity_base: 'https://act-nap-api.mihoyo.com',
+    info_path: '/event/luna/zzz/info',
+    sign_path: '/event/luna/zzz/sign'
   }
 }
 
@@ -84,10 +94,10 @@ const getCookieConfig = () => {
   const raw = (fromEnv || readLocalCookie()).trim()
   if (!raw) {
     console.error('[MYS] 缺少 Cookie。请设置 MYS_COOKIES，或把完整 Cookie 写入 MY cook 不上传i.txt / cookie.txt。')
-    return { Genshin: [], StarRail: [] }
+    return { Genshin: [], StarRail: [], ZZZ: [] }
   }
   const list = splitCookies(raw)
-  return { Genshin: list, StarRail: list }
+  return { Genshin: list, StarRail: list, ZZZ: list }
 }
 
 function parseCookie(cookie) {
@@ -215,7 +225,7 @@ async function getSignInfo(cookie, gameKey, role, host) {
 
   const data = await request({
     method: 'GET',
-    url: `https://${host}/event/luna/info`,
+    url: `${game.activity_base || `https://${host}`}${game.info_path || '/event/luna/info'}`,
     params: {
       lang: 'zh-cn',
       act_id: game.act_id,
@@ -258,7 +268,7 @@ async function signRole(cookie, gameKey, role, host) {
 
   const data = await request({
     method: 'POST',
-    url: `https://${host}/event/luna/sign`,
+    url: `${game.activity_base || `https://${host}`}${game.sign_path || '/event/luna/sign'}`,
     headers,
     data: { act_id: game.act_id, region, uid: role.game_uid }
   }, `[${gameKey}] 签到`)
