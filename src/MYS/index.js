@@ -45,6 +45,16 @@ const GAMES = {
     activity_base: 'https://act-nap-api.mihoyo.com',
     info_path: '/event/luna/zzz/info',
     sign_path: '/event/luna/zzz/sign'
+  },
+  Planet: {
+    game_biz: 'hyg_cn',
+    act_id: 'e202611241658231',
+    fallback_region: 'prod_gf_cn',
+    signgame: 'hyg',
+    // 星布谷地（/planet/）的签到复用了 luna 的 hyg 活动，走 api-takumi 主域。
+    activity_base: 'https://api-takumi.mihoyo.com',
+    info_path: '/event/luna/hyg/info',
+    sign_path: '/event/luna/hyg/sign'
   }
 }
 
@@ -94,10 +104,10 @@ const getCookieConfig = () => {
   const raw = (fromEnv || readLocalCookie()).trim()
   if (!raw) {
     console.error('[MYS] 缺少 Cookie。请设置 MYS_COOKIES，或把完整 Cookie 写入 MY cook 不上传i.txt / cookie.txt。')
-    return { Genshin: [], StarRail: [], ZZZ: [] }
+    return { Genshin: [], StarRail: [], ZZZ: [], Planet: [] }
   }
   const list = splitCookies(raw)
-  return { Genshin: list, StarRail: list, ZZZ: list }
+  return { Genshin: list, StarRail: list, ZZZ: list, Planet: list }
 }
 
 function parseCookie(cookie) {
